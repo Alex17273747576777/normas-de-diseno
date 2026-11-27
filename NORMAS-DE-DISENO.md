@@ -284,7 +284,8 @@ Si una casilla falla, **no se entrega**.
 Una norma que sólo vive en un documento no es una norma: es un deseo. Por eso:
 
 1. **Está escrita** aquí, y en la skill `habilidades/diseno-ui/`.
-2. **Está probada.** En GLTools Reborn hay **16 comprobaciones automáticas** que leen el código
+2. **Está probada.** En GLTools Reborn hay **20 comprobaciones de diseño** —dentro de una suite de
+   283 comprobaciones de núcleo, cifra del 2026-11-17— que leen el código
    fuente y fallan si aparece un glifo, si la tipografía pierde la escala, si no hay muelle o si
    un estado vacío es un «No hay datos». Se demostró por sabotaje: se metió un `◆` a propósito y
    la suite falló señalando la línea.

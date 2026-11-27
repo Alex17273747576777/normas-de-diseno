@@ -132,7 +132,7 @@ a la misma profundidad **antes** de compilar. Es más rápido que leer el error 
 Aquí no hay `/dev/kvm` ni dispositivo conectado. Todo lo que se pueda comprobar en JVM, se
 comprueba.
 
-- `./gradlew :app:pruebasNucleo` — `JavaExec` sobre la lógica pura. Hoy: **267 comprobaciones**.
+- `./gradlew :app:pruebasNucleo` — `JavaExec` sobre la lógica pura. Hoy: **283 comprobaciones** (corte 2026-11-17; la cifra anterior, 267, era del corte del 2026-11-10).
 - La lógica que se quiere probar **tiene que ser pura**: por eso la navegación, el banner de
   estado y la configuración son `object` con funciones que devuelven datos, no `@Composable`.
 - Las pruebas pueden **leer el código fuente** y comprobar reglas de estilo: que no haya

@@ -58,10 +58,19 @@ No son gustos. Cada una sale de evidencia:
 Una norma que sólo vive en un documento es un deseo. Por eso:
 
 1. Escrita aquí.
-2. **Probada**: en GLTools Reborn hay 20 comprobaciones que leen el código fuente y fallan si
+2. **Probada**: en GLTools Reborn hay 20 comprobaciones de diseño (de una suite de 283, corte
+   2026-11-17) que leen el código fuente y fallan si
    aparece un glifo, si la tipografía pierde la escala o si un estado vacío es «No hay datos».
    Se verificó por sabotaje.
 3. En la lista de cierre de cada entrega: sin pasar la lista de crítica, no hay release.
+
+## Licencia
+
+**MIT** desde el 2026-11-27 (ver [`LICENSE`](LICENSE)). Hasta hoy este repositorio no declaraba
+licencia y eso lo dejaba, de hecho, en «todos los derechos reservados»: lo señaló
+`entorno-de-herramientas-de-trabajo/proyectos/LICENCIAS.md` y llevaba semanas así. MIT es
+compatible con el resto de la casa: el código se puede copiar a cualquier proyecto, incluido uno
+GPL-3.0, y las normas y habilidades —que son texto— se pueden citar con atribución.
 
 ## Estado
 
