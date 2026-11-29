@@ -59,15 +59,23 @@ object Cristal {
 
     val texto = Color(0xFFEDF1F7)
     val textoSuave = Color(0xFF98A2B3)
-    val textoTenue = Color(0xFF667085)
+    // Era #667085: 2,91:1 sobre superficieMasAlta, por debajo de AA (4,5:1) en las SEIS
+    // superficies. No era una elección de gusto, era un texto ilegible en el nivel más alto de
+    // elevación. El más oscuro que pasa AA en las seis es #8B93A3 (4,68:1 en la peor); se usa ese
+    // y no uno más claro para no perder el tercer nivel de la escala.
+    val textoTenue = Color(0xFF8B93A3)
 
     // Bordes: discretos. Antes eran blancos al 20-40 % en todas partes.
     val bordeLuz = Color(0x14FFFFFF)
     val bordeLuzAlto = Color(0x24FFFFFF)
 
-    // Vidrio: sólo para lo que flota.
-    val vidrio = Color(0xFF14181E)
-    val vidrioFuerte = Color(0xFF232A34)
+    // Vidrio: sólo para lo que flota, y translúcido de verdad: deja ver lo que hay debajo.
+    // Eran #14181E y #232A34 con alfa FF, es decir los MISMOS valores que `superficie` y
+    // `superficieMasAlta`: un vidrio opaco no es vidrio, es un alias con un nombre que promete
+    // algo que no hace (y el auditor lo decía, con razón, además de marcarlo como duplicado).
+    // Un 78 % de alfa deja pasar el contenido sin volver ilegible lo que hay encima.
+    val vidrio = Color(0xC714181E)
+    val vidrioFuerte = Color(0xC7232A34)
 
 }
 
