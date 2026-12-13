@@ -1,4 +1,4 @@
-package ui
+package io.github.labandita.glreborn.ui
 
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
