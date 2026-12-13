@@ -132,3 +132,63 @@ repositorio digan cosas distintas.
 
 Estas doce reglas están resumidas en `REGLAS.md` (diseño) y `SKILLS.md` (habilidades). Si alguna
 deja de tener sentido, se cambia **y se anota por qué**, no se borra sin más.
+
+## 13–24 · Reglas nacidas de la auditoría del 12-dic-2026
+
+Cada una sale de un fallo **medido** (en la auditoría de la cuenta o en esta casa), no de una idea.
+Si se cambia alguna, se anota la medición nueva al lado.
+
+### Portabilidad
+
+**13. Nada de `/tmp` ni `/home/user` fijos: `TMPDIR` y `$HOME`.**
+*Por qué:* los espejos fallaban en Android porque la autoprueba escribía en `/tmp` y `plano.py` leía
+`/home/user`; ninguno existe en Termux.
+
+**14. Se mide la arquitectura antes de prometer una herramienta: `file` primero.**
+*Por qué:* `platform-tools` oficiales son x86_64 y en aarch64 dan «Exec format error»; el adb bueno
+es el de Termux.
+
+**15. Shebang portable y ejecución explícita con `bash`; nunca rutas del dispositivo dentro de un guion.**
+*Por qué:* `/usr/bin/env` no existe en este prefijo; los guiones se invocan con `bash`.
+
+### Cifras y documentos
+
+**16. Toda cifra publicada sale de un archivo o comando; nunca de la memoria.**
+*Por qué:* `docs/CODIGO.md` decía 31 herramientas, el README 33, y el árbol tenía 84 `.py`
+(81 programas + 3 módulos). Regla implementada en `contar_herramientas.py`.
+
+**17. Una cita con fecha no se juzga como cita viva.**
+*Por qué:* G7 acusaba a la pieza 04 porque sus repositorios (tabla del 27-nov) ya no existen; una
+cita fechada era correcta en su fecha.
+
+### Estados de prueba (no confundirlos jamás)
+
+**18. Se distingue `NOCOMPILA`, `SIN DEPENDENCIAS`, «no cazado», cita fechada y errata.**
+*Por qué:* un arnés contaba «no compila» como «no lo caza» y un agregador sin JUnit informó 30
+falsos «no cazado». Una media verdad es peor que una mentira.
+
+**19. Una prueba huérfana no puede existir: cada `test_*.py` tiene un destino que la ejecuta.**
+*Por qué:* `equipo/habilidades/test_guard.py` no la ejecutaba nadie.
+
+**20. Las pruebas no escriben en el árbol real: los fixtures van a `TMPDIR`.**
+*Por qué:* un fixture creado en el árbol real hacía fallar a otra prueba por orden de ejecución.
+
+### Procesos en segundo plano
+
+**21. Un proceso largo deja `EXIT` o se relanza; antes de afirmar que sigue vivo se comprueba proceso + log + EXIT.**
+*Por qué:* la toolchain se interrumpió cinco veces sin EXIT; apt es idempotente y retoma donde se quedó.
+
+### Entrega entre repositorios
+
+**22. Una copia entre repos lleva su manifiesto con commit de origen y se compara contra la rama.**
+*Por qué:* dos copias estaban fieles a su commit registrado pero atrasadas respecto a la rama.
+
+### Secretos
+
+**23. Ningún valor secreto se imprime: se guarda con `600` (fichero) o `700` (carpeta), fuera de los repos, y se lee en el proceso.**
+*Por qué:* los tokens viven en `.config/sesion/tokens.json` y se tratan así.
+
+### Repos ajenos
+
+**24. Antes de reportar a un repositorio ajeno: árbol de hoy, búsqueda de duplicados y su plantilla.**
+*Por qué:* refuerza las reglas A5–A11 con la regla 17 (cita fechada vs. errata).
